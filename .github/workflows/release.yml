@@ -34,7 +34,7 @@ jobs:
           node-version: 22
 
       - name: Syntax check
-        run: node --check extension.js
+        run: node --check extension.js && node --check updates.js
 
       - name: Decide version
         id: bump

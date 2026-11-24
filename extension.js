@@ -3,6 +3,7 @@ const cp = require('child_process');
 const os = require('os');
 const fs = require('fs');
 const path = require('path');
+const { fastUpdate } = require('./updates');
 
 let current = null; // { child, stopped }
 
@@ -368,6 +369,7 @@ exports.activate = (ctx) => {
     vscode.commands.registerCommand('claudeCommitMsg.generate', generate),
     vscode.commands.registerCommand('claudeCommitMsg.stop', stop),
     vscode.commands.registerCommand('claudeCommitMsg.createBranch', createBranch),
+    vscode.commands.registerCommand('claudeCommitMsg.retryExtensionDownloads', () => fastUpdate(ctx)),
   );
 };
 exports.deactivate = stop;

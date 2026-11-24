@@ -1,7 +1,7 @@
 {
   "name": "claude-code-commit-message",
   "displayName": "Commit Message Generator for Claude Code",
-  "description": "One click in Source Control writes a commit message or names a new branch from your changes, using your local Claude Code CLI login. No API key needed.",
+  "description": "One click in Source Control writes a commit message or names a new branch from your changes, using your local Claude Code CLI login. No API key needed. Also retries extension updates stuck on a slow download.",
   "version": "1.2.0",
   "publisher": "halilkaplan",
   "license": "MIT",
@@ -40,6 +40,11 @@
         "command": "claudeCommitMsg.createBranch",
         "title": "Generate New Branch from Changes (Claude)",
         "icon": "$(git-branch-create)"
+      },
+      {
+        "command": "claudeCommitMsg.retryExtensionDownloads",
+        "title": "Retry Stuck Extension Downloads",
+        "icon": "$(cloud-download)"
       }
     ],
     "menus": {
@@ -75,6 +80,13 @@
           "command": "claudeCommitMsg.createBranch",
           "when": "scmProvider == git && !claudeCommitMsg.running",
           "group": "2_branch@3"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "claudeCommitMsg.retryExtensionDownloads",
+          "when": "view =~ /^workbench\\.views\\.extensions\\.(remote\\.)?(installed|searchOutdated)$/",
+          "group": "navigation"
         }
       ]
     },
@@ -153,6 +165,8 @@
     "ai",
     "conventional commits",
     "branch",
-    "branch name"
+    "branch name",
+    "extension update",
+    "stuck download"
   ]
 }

@@ -13,6 +13,8 @@ It adds two buttons to the title bar of the Source Control view:
 
 It runs through the **Claude Code CLI you are already logged into**, so there is no API key to set up.
 
+As a small extra, a button in the Extensions view rescues extension updates stuck on a slow download (see [Stuck extension updates](#stuck-extension-updates)).
+
 ## Commit messages
 
 Click ✨ and the message is written into the commit box.
@@ -32,6 +34,18 @@ Started working on `main` and want a branch for it? Click ⎇, right next to ✨
 3. Press Enter: the branch is created and checked out. Your uncommitted changes come along.
 
 Also available under **⋯ → Branch → Generate New Branch from Changes (Claude)** and in the Command Palette. Branch names are always lowercase English, whatever the message language is.
+
+## Stuck extension updates
+
+Some Marketplace CDN servers occasionally send an extension at a few KB/s, and VS Code has no timeout for that: an update (Claude Code's VSIX is about 190 MB) can spin for hours. Reload Window does not help, because the download runs in the extension server, not in the window.
+
+Click ☁ **Retry Stuck Extension Downloads** in the title of the Extensions view's **Installed** section (or run it from the Command Palette):
+
+1. It lists the extensions whose install is still running.
+2. It downloads each one over a new connection. A connection that drops below 100 KB/s for 5 seconds is dropped, and the download resumes on another CDN server.
+3. It installs the downloaded VSIX, the same version VS Code was fetching, and offers **Restart Extensions**.
+
+In a WSL / SSH window it updates the extensions on the remote side; for the local ones, run it from a local window.
 
 ## Good to know
 
