@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+- Retry extension updates stuck on a slow download
+
 ## 1.2.0
 
 - Show resolved model version in status bar

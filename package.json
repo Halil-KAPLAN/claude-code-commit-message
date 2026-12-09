@@ -2,7 +2,7 @@
   "name": "claude-code-commit-message",
   "displayName": "Commit Message Generator for Claude Code",
   "description": "One click in Source Control writes a commit message or names a new branch from your changes, using your local Claude Code CLI login. No API key needed. Also retries extension updates stuck on a slow download.",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "publisher": "halilkaplan",
   "license": "MIT",
   "repository": {
